@@ -220,6 +220,9 @@ async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
 
 
 def main() -> None:
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(MessageHandler(filters.VIDEO | filters.Document.ALL, handle_media))
     app.add_handler(CallbackQueryHandler(handle_callback))
